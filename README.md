@@ -1,9 +1,27 @@
 # zpad
 
-Landing page for zpad, a launchpad for coins paired with ZEC.
+The Ceremony launchpad: every launch opens 100 keys at one price in ZEC, one
+key per wallet, 24 hours to fill. Filled launches go live with locked
+liquidity; unfilled ones refund every key in full.
 
-Each launch opens 100 keys at one price, one per wallet. If all 100 fill within 24 hours the coin launches; if not, everyone is refunded.
+- `index.html` is the landing page. `app/` + `src/` is the app (Vite + React), served at `/app/`.
+- `src/chain.ts` talks to the on-chain program directly; there is no server.
+- `api/upload.ts` is a Vercel function that stores a new coin's image and metadata (Vercel Blob).
+- `program/` is the Solana program and its tests. See `program/README.md`.
 
-Status: pre-launch. The contracts are not built or audited yet. This repo currently holds only the static site (`index.html` and images).
+## Run locally
 
-zpad is an independent project and is not affiliated with Electric Coin Co. or the Zcash Foundation.
+    npm install
+    (cd program && cargo build-sbf --manifest-path programs/zpad/Cargo.toml)
+    npm run localnet                 # terminal 1: local Solana node
+    npm run localnet:setup           # test ZEC token + config
+    VITE_RPC_URL=http://127.0.0.1:8899 npm run dev
+
+`npx tsx scripts/chain-check.ts` runs both outcomes with no browser;
+`npm run ui-check` clicks through the built site with a test wallet.
+
+## Settings
+
+`VITE_RPC_URL`: the Solana RPC the browser uses (a paid RPC on mainnet).
+
+Unaudited. zpad is not affiliated with Electric Coin Co. or the Zcash Foundation.

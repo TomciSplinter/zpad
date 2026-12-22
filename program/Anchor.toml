@@ -1,0 +1,19 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = false
+skip-lint = false
+
+[programs.localnet]
+zpad = "Dw4qKHmKvChfDSCKkK47JuKvL5NuSMoGsJrBzLRAdDRk"
+
+[programs.mainnet]
+zpad = "Dw4qKHmKvChfDSCKkK47JuKvL5NuSMoGsJrBzLRAdDRk"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test -p zpad-tests -- --nocapture"

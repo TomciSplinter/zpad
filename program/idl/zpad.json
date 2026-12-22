@@ -1,0 +1,1191 @@
+{
+  "address": "Dw4qKHmKvChfDSCKkK47JuKvL5NuSMoGsJrBzLRAdDRk",
+  "metadata": {
+    "name": "zpad",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "zpad: 100 keys, one price in ZEC, filled in 24 hours or everyone is refunded"
+  },
+  "instructions": [
+    {
+      "name": "claim",
+      "docs": [
+        "Deliver a key holder's coins after launch: every key gets the same",
+        "share. Anyone can pay to trigger it; coins always go to the key's owner."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "account's rent."
+          ],
+          "writable": true
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "owner_token",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_launch",
+      "docs": [
+        "Open a ceremony: create the coin, mint its whole supply into escrow,",
+        "destroy the mint authority, and start the clock."
+      ],
+      "discriminator": [
+        239,
+        223,
+        255,
+        134,
+        39,
+        121,
+        127,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "fee_recipient",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "quote_vault",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "name": "uri",
+          "type": "string"
+        },
+        {
+          "name": "key_price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_config",
+      "docs": [
+        "One-time platform setup. Call this in the same transaction batch as",
+        "the deploy: the first caller becomes admin. The ZEC token is fixed",
+        "here and can never be changed."
+      ],
+      "discriminator": [
+        208,
+        127,
+        21,
+        1,
+        194,
+        190,
+        196,
+        70
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        },
+        {
+          "name": "quote_mint",
+          "docs": [
+            "The ZEC token keys are paid in."
+          ]
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "terms",
+          "type": {
+            "defined": {
+              "name": "Terms"
+            }
+          }
+        },
+        {
+          "name": "fee_recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "amm_config",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "launch_coin",
+      "docs": [
+        "Launch a filled ceremony: seed a Raydium pool with the ZEC raised and",
+        "the reserved coins at the key price, then burn the LP tokens so the",
+        "liquidity is locked for good. Anyone can call this."
+      ],
+      "discriminator": [
+        90,
+        47,
+        64,
+        86,
+        121,
+        94,
+        213,
+        143
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Pays the transaction fee and, if needed, the fee wallet's ZEC account."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "fee_recipient"
+        },
+        {
+          "name": "fee_quote",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "writable": true
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "vault",
+          "writable": true
+        },
+        {
+          "name": "quote_vault",
+          "writable": true
+        },
+        {
+          "name": "pool_program"
+        },
+        {
+          "name": "amm_config"
+        },
+        {
+          "name": "pool_authority"
+        },
+        {
+          "name": "pool_state",
+          "writable": true
+        },
+        {
+          "name": "lp_mint",
+          "writable": true
+        },
+        {
+          "name": "escrow_lp",
+          "docs": [
+            "emptied by the burn."
+          ],
+          "writable": true
+        },
+        {
+          "name": "pool_vault_mint",
+          "writable": true
+        },
+        {
+          "name": "pool_vault_quote",
+          "writable": true
+        },
+        {
+          "name": "create_pool_fee",
+          "writable": true
+        },
+        {
+          "name": "observation_state",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_2022_program"
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        },
+        {
+          "name": "rent"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "reclaim_reserve",
+      "docs": [
+        "Give the creator's pool deposit back after a ceremony that did not",
+        "launch. Anyone can trigger it; the SOL always goes to the creator."
+      ],
+      "discriminator": [
+        92,
+        20,
+        31,
+        101,
+        16,
+        80,
+        240,
+        43
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "creator",
+          "writable": true
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "refund",
+      "docs": [
+        "Return a key holder's ZEC in full. Open only when the ceremony did",
+        "not fill in time, or filled but was not launched in the grace window.",
+        "Anyone can pay to trigger it; the ZEC always goes to the key's owner."
+      ],
+      "discriminator": [
+        2,
+        96,
+        183,
+        251,
+        63,
+        208,
+        46,
+        46
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "docs": [
+            "account's rent."
+          ],
+          "writable": true
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow"
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "quote_vault",
+          "writable": true
+        },
+        {
+          "name": "owner_quote",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "take_key",
+      "docs": [
+        "Take one key: pay the key price in ZEC into escrow."
+      ],
+      "discriminator": [
+        32,
+        171,
+        48,
+        148,
+        40,
+        4,
+        169,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "launch",
+          "writable": true
+        },
+        {
+          "name": "escrow"
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "buyer_quote",
+          "writable": true
+        },
+        {
+          "name": "quote_vault",
+          "writable": true
+        },
+        {
+          "name": "position",
+          "writable": true
+        },
+        {
+          "name": "quote_token_program"
+        },
+        {
+          "name": "system_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_config",
+      "discriminator": [
+        29,
+        158,
+        252,
+        191,
+        10,
+        83,
+        219,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "config",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "update",
+          "type": {
+            "defined": {
+              "name": "ConfigUpdate"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "Launch",
+      "discriminator": [
+        144,
+        51,
+        51,
+        163,
+        206,
+        85,
+        213,
+        38
+      ]
+    },
+    {
+      "name": "Position",
+      "discriminator": [
+        170,
+        188,
+        143,
+        228,
+        122,
+        64,
+        247,
+        208
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Claimed",
+      "discriminator": [
+        217,
+        192,
+        123,
+        72,
+        108,
+        150,
+        248,
+        33
+      ]
+    },
+    {
+      "name": "KeyTaken",
+      "discriminator": [
+        87,
+        23,
+        150,
+        208,
+        238,
+        223,
+        211,
+        145
+      ]
+    },
+    {
+      "name": "LaunchCreated",
+      "discriminator": [
+        59,
+        38,
+        190,
+        230,
+        33,
+        34,
+        89,
+        20
+      ]
+    },
+    {
+      "name": "Launched",
+      "discriminator": [
+        209,
+        127,
+        29,
+        152,
+        129,
+        212,
+        189,
+        183
+      ]
+    },
+    {
+      "name": "Refunded",
+      "discriminator": [
+        35,
+        103,
+        149,
+        246,
+        196,
+        123,
+        221,
+        99
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "Only the admin can do this"
+    },
+    {
+      "code": 6001,
+      "name": "FeeTooHigh",
+      "msg": "Fee is above the hard cap"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidParams",
+      "msg": "Invalid settings"
+    },
+    {
+      "code": 6003,
+      "name": "Paused",
+      "msg": "Paused: no new launches or keys; refunds stay open"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidMetadata",
+      "msg": "Name, symbol or URI is too long or empty"
+    },
+    {
+      "code": 6005,
+      "name": "InvalidKeyPrice",
+      "msg": "Key price is outside the allowed range"
+    },
+    {
+      "code": 6006,
+      "name": "NotOpen",
+      "msg": "The ceremony is not open"
+    },
+    {
+      "code": 6007,
+      "name": "DeadlinePassed",
+      "msg": "The 24 hours are over"
+    },
+    {
+      "code": 6008,
+      "name": "NoKeysLeft",
+      "msg": "Every key is taken"
+    },
+    {
+      "code": 6009,
+      "name": "RefundClosed",
+      "msg": "Refunds open only if the ceremony does not fill in time"
+    },
+    {
+      "code": 6010,
+      "name": "NotFilled",
+      "msg": "The ceremony has not filled"
+    },
+    {
+      "code": 6011,
+      "name": "NotLaunched",
+      "msg": "The coin has not launched yet"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidPoolAccount",
+      "msg": "Pool account does not match the configured pool program"
+    },
+    {
+      "code": 6013,
+      "name": "ReserveReturned",
+      "msg": "The pool deposit was already returned"
+    },
+    {
+      "code": 6014,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "Claimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "number",
+            "type": "u16"
+          },
+          {
+            "name": "tokens",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_mint",
+            "docs": [
+              "The ZEC token keys are paid in. Fixed for good at setup."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "amm_config",
+            "docs": [
+              "Raydium AmmConfig account (fee tier) pools are created under."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "terms",
+            "type": {
+              "defined": {
+                "name": "Terms"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigUpdate",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "terms",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "Terms"
+                }
+              }
+            }
+          },
+          {
+            "name": "fee_recipient",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "amm_config",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "paused",
+            "type": {
+              "option": "bool"
+            }
+          },
+          {
+            "name": "admin",
+            "type": {
+              "option": "pubkey"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "KeyTaken",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "number",
+            "type": "u16"
+          },
+          {
+            "name": "key_price",
+            "type": "u64"
+          },
+          {
+            "name": "filled",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Launch",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "LaunchStatus"
+              }
+            }
+          },
+          {
+            "name": "terms",
+            "type": {
+              "defined": {
+                "name": "Terms"
+              }
+            }
+          },
+          {
+            "name": "key_price",
+            "docs": [
+              "Price of one key, in base units of the ZEC token."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          },
+          {
+            "name": "filled_at",
+            "type": "i64"
+          },
+          {
+            "name": "keys_taken",
+            "type": "u16"
+          },
+          {
+            "name": "keys_settled",
+            "docs": [
+              "Keys whose holder has been refunded or has claimed."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "reserve_returned",
+            "docs": [
+              "True once the creator's pool deposit has been paid back or spent."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "pool",
+            "docs": [
+              "Liquidity pool address, set at launch."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "escrow_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LaunchCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "name": "key_price",
+            "type": "u64"
+          },
+          {
+            "name": "keys",
+            "type": "u16"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LaunchStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Filled"
+          },
+          {
+            "name": "Launched"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Launched",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_quote",
+            "type": "u64"
+          },
+          {
+            "name": "pool_tokens",
+            "type": "u64"
+          },
+          {
+            "name": "tokens_burned",
+            "type": "u64"
+          },
+          {
+            "name": "lp_burned",
+            "type": "u64"
+          },
+          {
+            "name": "fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Position",
+      "docs": [
+        "One wallet's key in one ceremony. Its address is derived from the launch",
+        "and the wallet, so a wallet can never hold two."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "number",
+            "docs": [
+              "Order in which this key was taken, starting at 1."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Refunded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "launch",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "number",
+            "type": "u16"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Terms",
+      "docs": [
+        "Platform settings. Every launch copies these at creation, so changing",
+        "them never alters a ceremony that is already open."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "keys",
+            "docs": [
+              "Keys per ceremony. One key per wallet."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "launch_fee_bps",
+            "docs": [
+              "Platform cut of the ZEC raised when a ceremony fills."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "creation_fee_lamports",
+            "docs": [
+              "Flat SOL fee to open a ceremony."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "pool_reserve_lamports",
+            "docs": [
+              "SOL the creator deposits to pay for the liquidity pool's accounts.",
+              "Returned in full if the ceremony does not fill; what the pool does",
+              "not use is returned when it does."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "duration_secs",
+            "docs": [
+              "How long a ceremony stays open."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "grace_secs",
+            "docs": [
+              "If a filled ceremony has no pool within this window (for example the",
+              "pool program is paused), key holders can refund in full."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "total_supply",
+            "docs": [
+              "Total coin supply (base units)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "sale_supply",
+            "docs": [
+              "Coins shared equally between the keys; the rest seeds the pool."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "min_key_price",
+            "docs": [
+              "Allowed key price range, in base units of the ZEC token."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_key_price",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}
