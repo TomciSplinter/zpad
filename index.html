@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zpad</title>
+<meta name="claude:search" content="Landing page for zpad, a launchpad for coins paired with ZEC where 100 wallets each take one key at the same price. It explains the three steps, what happens when a launch fills or fails, and has a small demo ring of 100 keys to try. Dark page with lemon yellow glass and hazmat-suit imagery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* layout: one dark hall, left-aligned type, the ring of 100 keys is the one loud element */
+:root{--ink:#0b0a06;--wall:#15140c;--line:#2e2b17;--chalk:#fff8cf;--dust:#b9b07a;--lemon:#ffe100;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--chalk);font:400 18px/1.55 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 26px/1 var(--display);letter-spacing:-.03em;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:16px}
+.top nav a{text-decoration:none;color:var(--dust)}
+.top nav a:hover{color:var(--chalk)}
+.soon{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--dust);white-space:nowrap}
+@media (max-width:640px){.top nav{display:none}.soon{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="">zpad</a>
+  <nav><a href="#how">How it works</a><a href="#outcomes">Filled or refunded</a><a href="#questions">Questions</a></nav>
+  <span class="soon">Opening soon</span>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#070603}
+.hero .shot{position:absolute;inset:0;background:url(hall.jpg) 72% 40%/cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,3,.92) 0%,rgba(7,6,3,.6) 45%,rgba(7,6,3,.15) 100%),linear-gradient(0deg,var(--ink) 0%,rgba(11,10,6,0) 30%)}
+.hero .wrap{position:relative;padding-top:150px;padding-bottom:90px}
+.hero h1{font-size:clamp(56px,11vw,132px)}
+.hero h1 span{color:var(--lemon);display:block}
+.hero p{max-width:30em;margin-top:26px;font-size:clamp(18px,2.2vw,22px);color:#f3e9a6}
+.hero .go{display:inline-block;margin-top:34px;background:var(--lemon);color:#141204;font-weight:800;text-decoration:none;padding:15px 24px;border-radius:14px;font-size:18px}
+.hero .go:hover{background:#fff06a}
+</style>
+<section class="hero" id="top">
+  <div class="shot" role="img" aria-label="A line of people in yellow protective suits carry glowing shards toward a giant glass Z"></div><div class="shade"></div>
+  <div class="wrap">
+    <h1>100 keys.<span>One coin.</span></h1>
+    <p>zpad launches coins paired with ZEC. Each launch opens 100 keys at one price, one per wallet. Fill all 100 in 24 hours and the coin goes live. Fall short and everyone is refunded.</p>
+    <a class="go" href="#try">Try the ring of 100</a>
+  </div>
+</section>
+
+<style>
+.try{padding:70px 0 40px}
+.try .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.ring canvas{width:100%;height:100%}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.ring .n{font:800 clamp(64px,13vw,104px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ring .of{color:var(--dust);font-size:18px}
+.try h2{font-size:clamp(34px,5vw,54px)}
+.try p{color:var(--dust);margin-top:16px;max-width:28em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btns button{font:600 17px/1 var(--body);border-radius:12px;padding:14px 18px;cursor:pointer;border:1px solid var(--line);background:var(--wall);color:var(--chalk)}
+.btns button.take{background:var(--lemon);border-color:var(--lemon);color:#141204;font-weight:800}
+.btns button:disabled{opacity:.45;cursor:default}
+.state{margin-top:18px;min-height:1.6em;color:var(--chalk)}
+.demo{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--dust);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+@media (max-width:800px){.try .wrap{grid-template-columns:minmax(0,1fr);gap:30px}}
+</style>
+<section class="try" id="try"><div class="wrap">
+  <div class="ring"><canvas id="ring" width="920" height="920" aria-hidden="true"></canvas>
+    <div class="mid"><div><div class="n" id="count">63</div><div class="of">of 100 keys</div></div></div></div>
+  <div>
+    <span class="demo">Demo with made-up numbers. Nothing here uses a wallet.</span>
+    <h2>Every launch is a ring of 100 keys.</h2>
+    <p>Each light is one wallet holding one key. Take a key and watch the ring. When the last one fills, the coin launches for all 100 at once.</p>
+    <div class="btns">
+      <button class="take" id="take" type="button">Take a key</button>
+      <button id="fill" type="button">Fill the rest</button>
+      <button id="expire" type="button">Let 24 hours run out</button>
+      <button id="reset" type="button">Start over</button>
+    </div>
+    <p class="state" id="state" aria-live="polite">37 keys left.</p>
+  </div>
+</div></section>
+
+<style>
+.how{padding:70px 0}
+.how h2,.out h2,.why h2,.faq h2{font-size:clamp(34px,5vw,54px);margin-bottom:34px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{padding:26px 26px 26px 0;border-right:1px solid var(--line)}
+.steps li+li{padding-left:26px}
+.steps li:last-child{border-right:0}
+.steps b{display:block;font:800 64px/1 var(--display);color:var(--lemon);letter-spacing:-.04em}
+.steps h3{font-size:26px;margin:14px 0 10px}
+.steps p{color:var(--dust)}
+@media (max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li+li{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="how" id="how"><div class="wrap">
+  <h2>How a launch works</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>A coin opens 100 keys</h3><p>The creator names the coin and sets one key price in ZEC. Every key costs the same and each wallet can hold one.</p></li>
+    <li><b>2</b><h3>24 hours to fill the ring</h3><p>The ZEC for each key waits in escrow. Nobody can sell, because there is nothing to trade yet.</p></li>
+    <li><b>3</b><h3>The coin launches for everyone</h3><p>All 100 keys receive the same share at the same moment. The ZEC raised becomes locked liquidity and the mint key is destroyed.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.out{padding:40px 0 70px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pair article{position:relative;border-radius:22px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;background:var(--wall)}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pair .txt{position:relative;padding:26px;background:linear-gradient(0deg,rgba(7,6,3,.95) 30%,rgba(7,6,3,0));width:100%;padding-top:120px}
+.pair h3{font-size:34px}
+.pair ul{margin:14px 0 0;padding-left:1.1em;color:#f3e9a6}
+.pair li+li{margin-top:6px}
+.pair .no img{filter:grayscale(1) brightness(.45)}
+@media (max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="out" id="outcomes"><div class="wrap">
+  <h2>Filled or refunded</h2>
+  <div class="pair">
+    <article><img src="circle.jpg" alt="A hundred figures stand in a circle around a glowing glass Z">
+      <div class="txt"><h3>All 100 keys fill</h3><ul><li>The coin launches, paired with ZEC</li><li>Every key gets an equal share</li><li>The ZEC raised is locked as liquidity</li><li>The mint key is destroyed, so supply is fixed</li></ul></div></article>
+    <article class="no"><img src="circle.jpg" alt="">
+      <div class="txt"><h3>The ring falls short</h3><ul><li>The launch is cancelled after 24 hours</li><li>Every wallet gets its ZEC back</li><li>No coin is ever created</li></ul></div></article>
+  </div>
+</div></section>
+
+<style>
+.why{padding:30px 0 70px}
+.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:48px;align-items:center}
+.why p{color:var(--dust);max-width:34em}
+.why p+p{margin-top:16px}
+.why img{border-radius:22px}
+@media (max-width:800px){.why .wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="why"><div class="wrap">
+  <div>
+    <h2>Why a ceremony?</h2>
+    <p>Zcash itself began with one. In 2016 a small group each held one piece of the secret that created the network, and each destroyed their piece when it was done.</p>
+    <p>zpad borrows the shape of that idea for coin launches: many people, one piece each, nobody with more than anyone else, and the key that could make more coins destroyed at the end.</p>
+  </div>
+  <img src="keys.jpg" alt="A glass Z with keys and shards flying away from it">
+</div></section>
+
+<style>
+.faq{padding:30px 0 80px}
+.faq details{border-top:1px solid var(--line);padding:18px 0}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:600 21px/1.3 var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--lemon);font-weight:800}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:var(--dust);margin-top:10px;max-width:40em}
+</style>
+<section class="faq" id="questions"><div class="wrap">
+  <h2>Questions</h2>
+  <details open><summary>Is zpad live?</summary><p>Not yet. The contracts are still being built and have not been audited. This page explains the design. Nothing on it takes a payment or connects a wallet.</p></details>
+  <details><summary>What is a key?</summary><p>A key is one place in a launch. All 100 keys in a launch cost the same amount of ZEC and receive the same share of the coin.</p></details>
+  <details><summary>Can one person take more than one key?</summary><p>Each wallet can hold one key per launch. A wallet is not a person, so someone with several wallets could hold several keys. Limits for that are part of what is still being designed.</p></details>
+  <details><summary>Where is my ZEC while a launch is filling?</summary><p>In an escrow held by the launch contract. It moves only two ways: into locked liquidity when all 100 keys fill, or back to your wallet if they do not.</p></details>
+  <details><summary>Is zpad part of Zcash?</summary><p>No. zpad is an independent project. It is not affiliated with or endorsed by Electric Coin Co., the Zcash Foundation or any other project that uses the name ZPAD.</p></details>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dust);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
+footer .brand{font-size:22px;color:var(--chalk)}
+footer p{max-width:52em}
+</style>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.png" alt="">zpad</a>
+  <p>Pre-launch and unaudited. New coins are high risk and you can lose everything you put in. Nothing here is financial advice.</p>
+</div></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('ring'),x=c.getContext('2d'),N=100,n=63,dead=false,t0=performance.now();
+  var count=document.getElementById('count'),state=document.getElementById('state');
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(now){
+    var t=(now-t0)/1000;x.clearRect(0,0,920,920);
+    for(var i=0;i<N;i++){
+      var a=i/N*Math.PI*2-Math.PI/2,r=400,px=460+Math.cos(a)*r,py=460+Math.sin(a)*r,on=i<n&&!dead;
+      x.save();x.translate(px,py);x.rotate(a+Math.PI/2);x.beginPath();
+      if(x.roundRect)x.roundRect(-7,-20,14,40,5);else x.rect(-7,-20,14,40);
+      if(on){var p=still?1:.8+.2*Math.sin(t*2+i*.4);x.shadowColor='rgba(255,225,0,.9)';x.shadowBlur=22;x.fillStyle='rgba(255,236,70,'+p+')';x.fill();}
+      else{x.strokeStyle=dead?'rgba(185,176,122,.25)':'rgba(255,240,150,.3)';x.lineWidth=2;x.stroke();}
+      x.restore();
+    }
+    if(n>=N&&!dead){var g=x.createRadialGradient(460,460,0,460,460,360);g.addColorStop(0,'rgba(255,225,0,.28)');g.addColorStop(1,'rgba(255,225,0,0)');x.fillStyle=g;x.fillRect(0,0,920,920);}
+    if(!still)requestAnimationFrame(draw);
+  }
+  function show(){
+    count.textContent=dead?0:n;count.style.color=(n>=N&&!dead)?'var(--lemon)':'';
+    state.textContent=dead?'Time ran out. All '+n+' wallets are refunded and no coin is made.':
+      n>=N?'All 100 keys filled. The coin launches and every key gets the same share.':(N-n)+' keys left.';
+    var done=dead||n>=N;['take','fill','expire'].forEach(function(id){document.getElementById(id).disabled=done;});
+    if(still)draw(performance.now());
+  }
+  document.getElementById('take').onclick=function(){if(n<N){n++;show();}};
+  document.getElementById('fill').onclick=function(){n=N;show();};
+  document.getElementById('expire').onclick=function(){dead=true;show();};
+  document.getElementById('reset').onclick=function(){n=63;dead=false;show();};
+  show();if(!still)requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
