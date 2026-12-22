@@ -215,6 +215,9 @@ function Action({ label, run, disabled, ghost }: { label: string; run: () => Pro
 function Home() {
   const now = useNow();
   const { data, error } = useChain(() => zpad.launches(), []);
+  const { data: config } = useChain(() => zpad.config(), [], 60_000);
+  if (config === null)
+    return <div className="empty"><h1>Opening soon</h1><p style={{ marginTop: 10 }}>zpad is not live on Solana yet. Ceremonies will appear here when it opens.</p></div>;
   return (
     <>
       <div className="head">
