@@ -144,6 +144,9 @@ export class Zpad {
   }
 
   async config(): Promise<Config | null> {
+    // A closed program leaves its accounts behind: check the program itself.
+    const program = await this.connection.getAccountInfo(PROGRAM_ID);
+    if (!program?.executable) return null;
     const c = await this.acc.config.fetchNullable(configPda());
     if (!c) return null;
     return {
