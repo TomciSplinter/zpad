@@ -7,7 +7,9 @@ wallet. If every key is taken within 24 hours the coin launches: the ZEC
 raised seeds a Raydium pool whose LP tokens are burned, and every key claims
 the same share of the coin. If not, every key holder is refunded in full.
 
-Status: written and tested locally. Not audited. Not deployed anywhere.
+Status: live on Solana mainnet at `Dw4qKHmKvChfDSCKkK47JuKvL5NuSMoGsJrBzLRAdDRk`. Not audited.
+Keys are paid in bridged ZEC, mint `A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS`.
+Mainnet only accepts SBPF v3 builds: `cargo-build-sbf --arch v3` with Solana 4.x tools.
 
 ## Instructions
 
