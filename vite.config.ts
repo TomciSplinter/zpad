@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     target: "es2022",
     chunkSizeWarningLimit: 1500,
-    rollupOptions: { input: { main: resolve(__dirname, "index.html"), app: resolve(__dirname, "app/index.html") } },
+    rollupOptions: { input: { main: resolve(__dirname, "index.html"), app: resolve(__dirname, "app/index.html"), close: resolve(__dirname, "close/index.html") } },
   },
   optimizeDeps: { esbuildOptions: { target: "es2022" } },
   server: { watch: { ignored: ["**/program/**", "**/.localnet/**"] } },
